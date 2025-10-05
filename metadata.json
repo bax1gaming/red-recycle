@@ -1,0 +1,5 @@
+{
+  "name": "Recycling Advisor",
+  "description": "An application that analyzes raw materials and their weight to suggest the best recycling methods, powered by Gemini.",
+  "requestFramePermissions": []
+}
