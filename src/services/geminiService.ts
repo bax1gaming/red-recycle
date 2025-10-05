@@ -1,8 +1,9 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import type { AnalysisResult } from '../types';
 
-// Fix: Per coding guidelines, the API key must be obtained from process.env.API_KEY.
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY as string });
+// Fix: Per coding guidelines, the API key must be read from process.env.API_KEY.
+// This also resolves the TypeScript error "Property 'env' does not exist on type 'ImportMeta'".
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const getRecyclingSuggestion = async (material: string, weight: number): Promise<AnalysisResult> => {
   const prompt = `Analyze the following space debris and suggest the best way to recycle it in a space environment. Debris: ${material}, Mass: ${weight} kg. The analysis should include: the best use for the recycled material, an explanation of the recycling process, the positive environmental impact (e.g., reducing orbital debris), a list of potential products that can be manufactured, and a simplified explanation of how to produce those products in a space station.`;
